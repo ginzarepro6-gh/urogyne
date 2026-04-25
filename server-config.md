@@ -2,14 +2,13 @@
 
 Date: 2026-04-24
 
-Use this file when deploying `_deploy/urogyne-static/` or extracting `_deploy/urogyne-static.zip` on a target server.
 
 ## Upload Root
 
 The document root should be the contents of:
 
 ```text
-_deploy/urogyne-static/
+public/
 ```
 
 Do not point the public document root at the repository root unless you intentionally want to expose working files such as screenshots, scripts, and markdown audits.

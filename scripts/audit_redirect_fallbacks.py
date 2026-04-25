@@ -19,12 +19,8 @@ REDIRECTS = [
 ]
 
 
-def html_path_for(route: str) -> Path:
-    return ROOT / route.strip("/") / "index.html"
-
-
 def package_html_path_for(route: str) -> Path:
-    return ROOT / "_deploy" / "urogyne-static" / route.strip("/") / "index.html"
+    return ROOT / "public" / route.strip("/") / "index.html"
 
 
 def check_fallback(label: str, html_path: Path, target: str) -> list[str]:
@@ -52,7 +48,6 @@ def check_fallback(label: str, html_path: Path, target: str) -> list[str]:
 def main() -> int:
     failures: list[str] = []
     for source, target in REDIRECTS:
-        failures.extend(check_fallback("root", html_path_for(source), target))
         failures.extend(check_fallback("package", package_html_path_for(source), target))
 
     print(f"redirect_fallbacks_checked: {len(REDIRECTS)}")

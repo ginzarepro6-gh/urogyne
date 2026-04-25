@@ -9,6 +9,7 @@ from urllib.parse import quote, urljoin, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = ROOT / "public"
 REDIRECTS = [
     ("/add_purchase/", "/option/"),
     ("/first_purchase/", "/item/"),
@@ -35,7 +36,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def sitemap_paths() -> list[str]:
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-    root = ET.parse(ROOT / "sitemap.xml").getroot()
+    root = ET.parse(SITE_ROOT / "sitemap.xml").getroot()
     return sorted(
         {
             urlparse(node.find(ns + "loc").text).path or "/"

@@ -14,7 +14,7 @@ from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "_deploy" / "urogyne-static"
+PACKAGE = ROOT / "public"
 
 EXTRA_PATHS = [
     "/404.html",

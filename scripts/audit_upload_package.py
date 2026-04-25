@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "_deploy" / "urogyne-static"
+PACKAGE = ROOT / "public"
 MANIFEST = PACKAGE / "deployment-manifest.json"
 
 REQUIRED_ROOT_FILES = {
@@ -23,7 +23,6 @@ REQUIRED_ROOT_FILES = {
 FORBIDDEN_PARTS = {
     ".git",
     ".playwright-mcp",
-    "_deploy",
     "RELOCATION",
     "dist",
     "drafts",

@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_PACKAGE = ROOT / "_deploy" / "urogyne-static"
+SOURCE_PACKAGE = ROOT / "public"
 RELOCATION_ROOT = ROOT / "RELOCATION"
 TEXT_SUFFIXES = {
     ".css",

@@ -5,8 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORED_DIRS = {"screenshots", ".git", ".playwright-mcp", "_deploy",
-    "RELOCATION", "dist", "drafts"}
+SITE_ROOT = ROOT / "public"
 
 FORBIDDEN_WIDGET_PATTERNS = {
     "youtube iframe embed": "youtube.com/embed",
@@ -26,11 +25,7 @@ FORBIDDEN_WIDGET_PATTERNS = {
 
 
 def iter_html_files() -> list[Path]:
-    return sorted(
-        path
-        for path in ROOT.rglob("*.html")
-        if not any(part in IGNORED_DIRS for part in path.parts)
-    )
+    return sorted(SITE_ROOT.rglob("*.html"))
 
 
 def main() -> int:
@@ -41,7 +36,7 @@ def main() -> int:
         for label, pattern in FORBIDDEN_WIDGET_PATTERNS.items():
             count = text.count(pattern)
             if count:
-                hits.append((path.relative_to(ROOT).as_posix(), label, count))
+                hits.append((path.relative_to(SITE_ROOT).as_posix(), label, count))
 
     print(f"html_files_scanned: {len(html_files)}")
     print(f"dynamic_widget_pattern_hits: {len(hits)}")

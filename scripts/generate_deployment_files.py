@@ -6,9 +6,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = ROOT / "public"
 BASE_URL = "https://urogyne.jp"
-IGNORED_DIRS = {"screenshots", ".git", ".playwright-mcp", "_deploy",
-    "RELOCATION", "dist"}
 REDIRECTS = [
     ("/add_purchase/", "/option/"),
     ("/first_purchase/", "/item/"),
@@ -22,10 +21,8 @@ REDIRECT_ALIASES = {src for src, _ in REDIRECTS}
 
 def implemented_paths() -> list[str]:
     paths: set[str] = set()
-    for html_path in ROOT.rglob("index.html"):
-        if any(part in IGNORED_DIRS for part in html_path.parts):
-            continue
-        rel = html_path.parent.relative_to(ROOT).as_posix()
+    for html_path in SITE_ROOT.rglob("index.html"):
+        rel = html_path.parent.relative_to(SITE_ROOT).as_posix()
         path = "/" if rel == "." else f"/{rel.strip('/')}/"
         if path not in REDIRECT_ALIASES:
             paths.add(path)
@@ -42,30 +39,29 @@ def write_sitemap(paths: list[str]) -> None:
         lines.append(f"    <lastmod>{today}</lastmod>\n")
         lines.append("  </url>\n")
     lines.append("</urlset>\n")
-    (ROOT / "sitemap.xml").write_text("".join(lines), encoding="utf-8")
+    (SITE_ROOT / "sitemap.xml").write_text("".join(lines), encoding="utf-8")
 
 
 def write_robots() -> None:
-    (ROOT / "robots.txt").write_text(
+    (SITE_ROOT / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n",
         encoding="utf-8",
     )
 
 
 def write_redirects() -> None:
-    (ROOT / "_redirects").write_text(
+    (SITE_ROOT / "_redirects").write_text(
         "".join(f"{src} {dst} 301\n" for src, dst in REDIRECTS) + "/* /404.html 404\n",
         encoding="utf-8",
     )
-    (ROOT / ".htaccess").write_text(
-        "RewriteEngine On\n\n"
-        "ErrorDocument 404 /404.html\n\n"
-        + "".join(f"Redirect 301 {src} {dst}\n" for src, dst in REDIRECTS),
-        encoding="utf-8",
-    )
+    htaccess_lines = ["RewriteEngine On\n\n", "ErrorDocument 404 /404.html\n\n"]
+    for src, dst in REDIRECTS:
+        source_path = src.strip("/")
+        htaccess_lines.append(f"RedirectMatch 301 ^/{source_path}/?$ {dst}\n")
+    (SITE_ROOT / ".htaccess").write_text("".join(htaccess_lines), encoding="utf-8")
     nginx = ["# Include these rules inside the target server block.\n", "error_page 404 /404.html;\n"]
     nginx.extend(f"location = {src} {{ return 301 {dst}; }}\n" for src, dst in REDIRECTS)
-    (ROOT / "nginx-redirects.conf").write_text("".join(nginx), encoding="utf-8")
+    (SITE_ROOT / "nginx-redirects.conf").write_text("".join(nginx), encoding="utf-8")
 
 
 def main() -> int:

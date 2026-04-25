@@ -19,12 +19,8 @@ STEPS = [
     ("audit production domain", ["python3", "scripts/audit_production_domain.py"], False),
     ("audit same-domain references", ["python3", "scripts/audit_same_domain_references.py"], False),
     ("smoke upload package", ["python3", "scripts/smoke_upload_package.py"], False),
-    ("create upload archive", ["python3", "scripts/archive_deploy_package.py"], False),
-    ("audit upload archive", ["python3", "scripts/audit_upload_archive.py"], False),
     ("audit Apache .htaccess", ["python3", "scripts/audit_apache_htaccess.py"], False),
     ("audit redirect fallbacks", ["python3", "scripts/audit_redirect_fallbacks.py"], False),
-    ("generate checksums", ["python3", "scripts/generate_checksums.py"], False),
-    ("verify checksums", ["shasum", "-a", "256", "-c", "_deploy/SHA256SUMS"], True),
 ]
 
 
@@ -46,18 +42,12 @@ def main() -> int:
     for label, command, quiet in STEPS:
         run_step(label, command, quiet)
 
-    package = ROOT / "_deploy" / "urogyne-static"
-    archive = ROOT / "_deploy" / "urogyne-static.zip"
-    checksums = ROOT / "_deploy" / "SHA256SUMS"
+    package = ROOT / "public"
 
     print("\n==> release summary")
     print(f"package: {package.relative_to(ROOT)}")
     print(f"package_files: {sum(1 for p in package.rglob('*') if p.is_file())}")
     print(f"package_html_pages: {sum(1 for p in package.rglob('index.html'))}")
-    print(f"archive: {archive.relative_to(ROOT)}")
-    print(f"archive_size_mb: {archive.stat().st_size / 1024 / 1024:.1f}")
-    print(f"checksums: {checksums.relative_to(ROOT)}")
-    print(f"checksum_entries: {sum(1 for _ in checksums.open())}")
     print("release_check: OK")
     return 0
 

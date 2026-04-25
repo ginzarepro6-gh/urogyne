@@ -58,13 +58,10 @@ Maintain these planning/status files as the project progresses:
 - `scripts/audit_internal_http_targets.py`: checks top-page side navigation and unique internal HTML targets over local HTTP.
 - `scripts/audit_live_sitemap.py`: compares current live sitemap URLs to local implementation/generated sitemap; keep this out of `release_check.py` because it depends on external network/live-site state.
 - `scripts/audit_live_redirects.py`: compares current live `urogyne.jp` redirect aliases to the static redirect plan; keep this out of `release_check.py` because it depends on external network/live-site state.
-- `scripts/package_static_site.py`: builds `_deploy/urogyne-static/` for upload; generated package directories must be ignored by verification scripts.
+- `scripts/package_static_site.py`: builds `public/` for upload; generated package directories must be ignored by verification scripts.
 - `scripts/audit_upload_package.py`: checks the upload package for required root files, forbidden working files, and manifest consistency.
-- `scripts/archive_deploy_package.py`: creates `_deploy/urogyne-static.zip` from the upload package and checks required archive entries.
-- `scripts/audit_upload_archive.py`: checks the upload zip for required root files, forbidden working files, and manifest consistency.
-- `scripts/audit_apache_htaccess.py`: verifies the selected Apache `.htaccess` config is present in root/package/archive with 404 and redirect rules.
+- `scripts/audit_apache_htaccess.py`: verifies the selected Apache `.htaccess` config is present in root/package with 404 and redirect rules.
 - `scripts/audit_redirect_fallbacks.py`: verifies local HTML redirect fallback pages point to the same targets as server redirect rules.
-- `scripts/generate_checksums.py`: creates `_deploy/SHA256SUMS` for upload integrity checks.
 - `scripts/verify_deployed_site.py`: verifies a staging/production base URL after upload using sitemap paths, key files, and redirect aliases.
 - `scripts/release_check.py`: one-command local release sequence before handoff/upload.
 - `scripts/audit_external_references.py`: regenerates `external-references-audit.md` from the upload package for external dependency review.

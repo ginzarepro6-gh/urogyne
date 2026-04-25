@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "_deploy" / "urogyne-static"
+PACKAGE = ROOT / "public"
 OUTPUT = ROOT / "same-domain-references-audit.md"
 TEXT_EXTENSIONS = {".html", ".xml", ".txt"}
 
@@ -73,7 +73,7 @@ def main() -> int:
 
     lines = [
         "# Same-domain References Audit\n\n",
-        "This report inventories absolute references to the expected production domain inside `_deploy/urogyne-static/`.\n\n",
+        "This report inventories absolute references to the expected production domain inside `public/`.\n\n",
         f"- Expected base URL: `{base_url}`\n",
         f"- Total references: {sum(counts.values())}\n\n",
         "| Category | References | Files | Example |\n",

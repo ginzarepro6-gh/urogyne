@@ -115,7 +115,7 @@ Expected current result:
 python3 scripts/audit_same_domain_references.py
 ```
 
-Generates `same-domain-references-audit.md` from `_deploy/urogyne-static/`, categorizing absolute `https://urogyne.jp` references such as sitemap URLs, `llms.txt` URLs, social share parameters, and same-domain HTML references.
+Generates `same-domain-references-audit.md` from `public/`, categorizing absolute `https://urogyne.jp` references such as sitemap URLs, `llms.txt` URLs, social share parameters, and same-domain HTML references.
 
 Expected current result:
 
@@ -174,7 +174,7 @@ Expected current result:
 python3 scripts/package_static_site.py
 ```
 
-Creates `_deploy/urogyne-static/` for upload.
+Creates `public/` for upload.
 
 The package excludes working documents, screenshots, scripts, drafts, and Playwright traces. It includes runtime HTML/assets plus deployment helpers such as `sitemap.xml`, `robots.txt`, `_redirects`, `.htaccess`, and `nginx-redirects.conf`.
 
@@ -184,11 +184,11 @@ The package excludes working documents, screenshots, scripts, drafts, and Playwr
 python3 scripts/audit_upload_package.py
 ```
 
-Checks `_deploy/urogyne-static/` for required root files, forbidden working files, HTML page count, and `deployment-manifest.json` consistency.
+Checks `public/` for required root files, forbidden working files, HTML page count, and `deployment-manifest.json` consistency.
 
 Expected current result:
 
-- `package_files: 1602`
+- `package_files: 1606`
 - `package_html_pages: 226`
 - `required_root_files_missing: 0`
 - `forbidden_package_files: 0`
@@ -197,26 +197,17 @@ Expected current result:
 ## Create Upload Archive
 
 ```sh
-python3 scripts/archive_deploy_package.py
 ```
 
-Creates `_deploy/urogyne-static.zip` from `_deploy/urogyne-static/` and verifies required root files are present in the archive.
 
 ## Audit Upload Archive
 
 ```sh
-python3 scripts/audit_upload_archive.py
 ```
 
-Checks `_deploy/urogyne-static.zip` for required root files, forbidden working files, HTML page count, and `deployment-manifest.json` consistency.
 
 Expected current result:
 
-- `archive_file_entries: 1602`
-- `archive_html_pages: 226`
-- `archive_required_files_missing: 0`
-- `forbidden_archive_files: 0`
-- `archive_manifest_errors: 0`
 
 ## Audit Apache `.htaccess`
 
@@ -224,7 +215,7 @@ Expected current result:
 python3 scripts/audit_apache_htaccess.py
 ```
 
-Checks that the selected Apache `.htaccess` config exists in the root, upload package, and zip archive, with the custom 404 and six redirect aliases.
+Checks that the selected Apache `.htaccess` config exists in the public package, with the custom 404 and six redirect aliases.
 
 Expected current result:
 
@@ -248,10 +239,8 @@ Expected current result:
 ## Generate Checksums
 
 ```sh
-python3 scripts/generate_checksums.py
 ```
 
-Creates `_deploy/SHA256SUMS` for the upload package and zip archive.
 
 ## Verify Deployed Site
 
@@ -271,7 +260,7 @@ For the full post-upload sequence, use `staging-verification.md`.
 python3 scripts/smoke_upload_package.py
 ```
 
-Serves `_deploy/urogyne-static/` as the document root and checks the package sitemap URLs plus key root/PDF files over local HTTP. Redirects are intentionally not checked here because Python local serving does not apply Apache `.htaccess`.
+Serves `public/` as the document root and checks the package sitemap URLs plus key root/PDF files over local HTTP. Redirects are intentionally not checked here because Python local serving does not apply Apache `.htaccess`.
 
 ## Relocation Package
 
@@ -279,7 +268,7 @@ Serves `_deploy/urogyne-static/` as the document root and checks the package sit
 python3 scripts/package_relocation_site.py --base-path /mmj --base-url https://toaoptics.com/mmj
 ```
 
-Creates `RELOCATION/mmj/` from `_deploy/urogyne-static/` for subdirectory deployment. The generated copy rewrites root-relative internal links to `/mmj/...`, updates `sitemap.xml`, `robots.txt`, `_redirects`, `.htaccess`, and `nginx-redirects.conf`, and writes a relocation manifest.
+Creates `RELOCATION/mmj/` from `public/` for subdirectory deployment. The generated copy rewrites root-relative internal links to `/mmj/...`, updates `sitemap.xml`, `robots.txt`, `_redirects`, `.htaccess`, and `nginx-redirects.conf`, and writes a relocation manifest.
 
 Current expected output:
 
@@ -298,7 +287,7 @@ relocation_audit_failures: 0
 python3 scripts/capture_package_screenshots.py
 ```
 
-Serves `_deploy/urogyne-static/` as the document root and captures representative pre-upload screenshots under `screenshots/` for `/`, `/item/`, `/femicushion/`, `/option/`, `/contact/`, `/lp_femicushion/`, and `/lp_xhold/` at 1280px and 375px. This is a visual spot-check helper and is not part of `release_check.py`.
+Serves `public/` as the document root and captures representative pre-upload screenshots under `screenshots/` for `/`, `/item/`, `/femicushion/`, `/option/`, `/contact/`, `/lp_femicushion/`, and `/lp_xhold/` at 1280px and 375px. This is a visual spot-check helper and is not part of `release_check.py`.
 
 ## Generate Package Screenshot Review
 
@@ -322,14 +311,11 @@ Runs the full local release sequence:
 4. Audit form integration target policy.
 5. Smoke-test local HTTP serving.
 6. Audit top side navigation and unique internal HTTP targets.
-7. Build `_deploy/urogyne-static/`.
-8. Audit `_deploy/urogyne-static/`.
-9. Smoke-test `_deploy/urogyne-static/` as the served document root.
-10. Build `_deploy/urogyne-static.zip`.
-11. Audit `_deploy/urogyne-static.zip`.
+7. Build `public/`.
+8. Audit `public/`.
+9. Smoke-test `public/` as the served document root.
 12. Audit Apache `.htaccess`.
 13. Audit local redirect fallback HTML.
-14. Generate `_deploy/SHA256SUMS`.
 15. Verify checksums.
 
 ## Audit External References
@@ -338,4 +324,4 @@ Runs the full local release sequence:
 python3 scripts/audit_external_references.py
 ```
 
-Generates `external-references-audit.md` from `_deploy/urogyne-static/` when the package exists. Use this before production decisions for ShopMaker, Form Mailer, SNS widgets, YouTube embeds, and outbound references.
+Generates `external-references-audit.md` from `public/` when the package exists. Use this before production decisions for ShopMaker, Form Mailer, SNS widgets, YouTube embeds, and outbound references.

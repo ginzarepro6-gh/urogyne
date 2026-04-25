@@ -1,0 +1,10 @@
+RewriteEngine On
+
+ErrorDocument 404 /404.html
+
+RedirectMatch 301 ^/add_purchase/?$ /option/
+RedirectMatch 301 ^/first_purchase/?$ /item/
+RedirectMatch 301 ^/prolapse/?$ /prolapse/intercourse/
+RedirectMatch 301 ^/prolapse/urineleak/?$ /andropathy/urineleak/
+RedirectMatch 301 ^/femicushion/uterine_prolapse/?$ /prolapse/uterine_prolapse/
+RedirectMatch 301 ^/femicushion/insurance/?$ /prolapse/insurance/

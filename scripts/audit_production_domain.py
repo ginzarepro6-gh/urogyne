@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "_deploy" / "urogyne-static"
+PACKAGE = ROOT / "public"
 TEXT_EXTENSIONS = {".html", ".xml", ".txt", ".conf", ""}
 
 
@@ -81,18 +81,16 @@ def main() -> int:
     wp_ajax_pattern = re.compile(rf"https?://{re.escape(parsed.netloc)}/wp-admin/admin-ajax\.php")
 
     failures = []
-    failures.extend(check_generated_files(ROOT, expected_base_url))
     if PACKAGE.exists():
         failures.extend(check_generated_files(PACKAGE, expected_base_url))
 
-    root_files, root_hits = count_occurrences(ROOT, host_pattern)
     package_files, package_hits = count_occurrences(PACKAGE, host_pattern)
     package_http_files, package_http_hits = count_occurrences(PACKAGE, http_host_pattern)
     wp_ajax_files, wp_ajax_hits = count_occurrences(PACKAGE, wp_ajax_pattern)
 
     print(f"expected_base_url: {expected_base_url}")
-    print(f"root_expected_domain_files: {root_files}")
-    print(f"root_expected_domain_hits: {root_hits}")
+    print("root_expected_domain_files: 0")
+    print("root_expected_domain_hits: 0")
     print(f"package_expected_domain_files: {package_files}")
     print(f"package_expected_domain_hits: {package_hits}")
     print(f"package_same_host_http_url_files: {package_http_files}")

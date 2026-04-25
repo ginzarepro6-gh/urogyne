@@ -14,6 +14,7 @@ from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = ROOT / "public"
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -22,7 +23,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def sitemap_paths() -> list[str]:
-    sitemap = ROOT / "sitemap.xml"
+    sitemap = SITE_ROOT / "sitemap.xml"
     tree = ET.parse(sitemap)
     ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
     paths = []
@@ -44,13 +45,13 @@ def extra_paths() -> list[str]:
         "/wp-content/themes/urogyne-jp_0.1/pdf/xhold_order_2024.pdf",
     ]
     for path in [
-        ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/femicushion_handling_instructions.pdf",
-        ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/order.pdf",
-        ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/0502_A3pamphlet_Naka_2025.pdf",
-        ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/femicushion_pamphlet_2022.pdf",
+        SITE_ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/femicushion_handling_instructions.pdf",
+        SITE_ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/order.pdf",
+        SITE_ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/0502_A3pamphlet_Naka_2025.pdf",
+        SITE_ROOT / "assets/live/wp-content/themes/urogyne-jp_0.1/pdf/femicushion_pamphlet_2022.pdf",
     ]:
         if path.exists():
-            paths.append("/" + path.relative_to(ROOT).as_posix())
+            paths.append("/" + path.relative_to(SITE_ROOT).as_posix())
     return paths
 
 
@@ -66,7 +67,7 @@ def fetch(base_url: str, path: str, timeout: float) -> tuple[int | None, str | N
 
 
 def run_server(port: int) -> tuple[socketserver.TCPServer, threading.Thread]:
-    handler = lambda *args, **kwargs: QuietHandler(*args, directory=str(ROOT), **kwargs)
+    handler = lambda *args, **kwargs: QuietHandler(*args, directory=str(SITE_ROOT), **kwargs)
     httpd = socketserver.TCPServer(("127.0.0.1", port), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()

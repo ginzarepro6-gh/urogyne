@@ -8,8 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORED_DIRS = {"screenshots", ".git", ".playwright-mcp", "_deploy",
-    "RELOCATION", "dist", "drafts"}
+SITE_ROOT = ROOT / "public"
 
 YOUTUBE_IFRAME_RE = re.compile(
     r"<iframe\b(?P<attrs>[^>]*?\bsrc=(?P<quote>['\"])(?P<src>https?://(?:www\.)?youtube\.com/embed/[^'\"]+)(?P=quote)[^>]*)>\s*</iframe>",
@@ -81,11 +80,7 @@ WPAPPNINJA_FRAMEWORK7_STYLE_RE = re.compile(
 
 
 def iter_html_files() -> list[Path]:
-    return sorted(
-        path
-        for path in ROOT.rglob("*.html")
-        if not any(part in IGNORED_DIRS for part in path.parts)
-    )
+    return sorted(SITE_ROOT.rglob("*.html"))
 
 
 def youtube_watch_url(embed_src: str) -> str:

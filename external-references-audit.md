@@ -1,6 +1,6 @@
 # External References Audit
 
-Generated from `_deploy/urogyne-static/` when present; otherwise from the repository root.
+Generated from `public/`.
 
 - HTML files scanned: 227
 - External hosts: 343

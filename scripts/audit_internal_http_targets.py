@@ -15,9 +15,8 @@ from urllib.request import Request, urlopen
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = ROOT / "public"
 SITE_HOSTS = {"urogyne.jp", "www.urogyne.jp"}
-IGNORED_DIRS = {"screenshots", ".git", ".playwright-mcp", "_deploy",
-    "RELOCATION", "dist", "drafts"}
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -30,17 +29,13 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def iter_html_files() -> list[Path]:
-    return sorted(
-        path
-        for path in ROOT.rglob("*.html")
-        if not any(part in IGNORED_DIRS for part in path.parts)
-    )
+    return sorted(SITE_ROOT.rglob("*.html"))
 
 
 def source_url_for(html_path: Path) -> str:
-    if html_path == ROOT / "index.html":
+    if html_path == SITE_ROOT / "index.html":
         return "/"
-    return "/" + html_path.parent.relative_to(ROOT).as_posix().strip("/") + "/"
+    return "/" + html_path.parent.relative_to(SITE_ROOT).as_posix().strip("/") + "/"
 
 
 def normalize_internal_path(raw_url: str, source_url: str) -> str | None:
@@ -81,7 +76,7 @@ def collect_internal_targets(html_files: list[Path]) -> set[str]:
 
 
 def collect_side_menu_targets() -> list[str]:
-    soup = BeautifulSoup((ROOT / "index.html").read_text(errors="ignore"), "html.parser")
+    soup = BeautifulSoup((SITE_ROOT / "index.html").read_text(errors="ignore"), "html.parser")
     paths: list[str] = []
     for anchor in soup.select(".sideNavi a[href]"):
         path = normalize_internal_path(anchor.get("href") or "", "/")
@@ -102,7 +97,7 @@ def fetch(base_url: str, path: str, timeout: float) -> tuple[int | None, str | N
 
 
 def run_server(port: int) -> tuple[socketserver.TCPServer, threading.Thread]:
-    handler = lambda *args, **kwargs: QuietHandler(*args, directory=str(ROOT), **kwargs)
+    handler = lambda *args, **kwargs: QuietHandler(*args, directory=str(SITE_ROOT), **kwargs)
     httpd = socketserver.TCPServer(("127.0.0.1", port), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()

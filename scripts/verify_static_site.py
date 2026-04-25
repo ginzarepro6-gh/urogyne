@@ -9,9 +9,8 @@ from urllib.parse import unquote, urlparse
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = ROOT / "public"
 SITE_HOST = "urogyne.jp"
-IGNORED_DIRS = {"screenshots", ".git", ".playwright-mcp", "_deploy",
-    "RELOCATION", "dist", "drafts"}
 REDIRECT_ALIASES = {
     "/add_purchase/",
     "/first_purchase/",
@@ -45,16 +44,12 @@ ASSET_ATTRS = [
 
 
 def iter_html_files() -> list[Path]:
-    return sorted(
-        p
-        for p in ROOT.rglob("*.html")
-        if not any(part in IGNORED_DIRS for part in p.parts)
-    )
+    return sorted(SITE_ROOT.rglob("*.html"))
 
 
 def local_page_path(path: str, base: Path) -> Path:
     decoded = unquote(path)
-    target = ROOT / decoded.lstrip("/") if decoded.startswith("/") else (base / decoded).resolve()
+    target = SITE_ROOT / decoded.lstrip("/") if decoded.startswith("/") else (base / decoded).resolve()
     if decoded.endswith("/") or not Path(decoded).suffix:
         target = target / "index.html"
     return target
@@ -81,7 +76,7 @@ def check_internal_links(html_files: list[Path]) -> tuple[int, list[tuple[str, s
             checked += 1
             target = local_page_path(raw_path, base)
             if not target.exists():
-                missing.add((raw_path, str(html_path.relative_to(ROOT))))
+                missing.add((raw_path, str(html_path.relative_to(SITE_ROOT))))
     return checked, sorted(missing)
 
 
@@ -102,9 +97,9 @@ def check_local_assets(html_files: list[Path]) -> tuple[int, list[tuple[str, str
                 if not path:
                     continue
                 checked += 1
-                target = ROOT / path.lstrip("/") if path.startswith("/") else (base / path).resolve()
+                target = SITE_ROOT / path.lstrip("/") if path.startswith("/") else (base / path).resolve()
                 if not target.exists():
-                    missing.append((str(html_path.relative_to(ROOT)), tag, attr, url))
+                    missing.append((str(html_path.relative_to(SITE_ROOT)), tag, attr, url))
     return checked, missing
 
 
@@ -114,7 +109,7 @@ def check_forbidden_patterns(html_files: list[Path]) -> list[tuple[str, str]]:
         text = html_path.read_text(errors="ignore").lower()
         for pattern in FORBIDDEN_PATTERNS:
             if pattern in text:
-                hits.append((str(html_path.relative_to(ROOT)), pattern))
+                hits.append((str(html_path.relative_to(SITE_ROOT)), pattern))
     return hits
 
 
@@ -125,7 +120,7 @@ def check_external_scripts(html_files: list[Path]) -> list[tuple[str, str]]:
         for script in soup.find_all("script", src=True):
             src = script["src"].strip()
             if src.startswith(("http://", "https://", "//")):
-                refs.append((str(html_path.relative_to(ROOT)), src))
+                refs.append((str(html_path.relative_to(SITE_ROOT)), src))
     return refs
 
 
@@ -141,7 +136,7 @@ def check_duplicate_ids(html_files: list[Path]) -> list[tuple[str, str, int]]:
             counts[id_value] = counts.get(id_value, 0) + 1
         for id_value, count in sorted(counts.items()):
             if count > 1:
-                duplicates.append((str(html_path.relative_to(ROOT)), id_value, count))
+                duplicates.append((str(html_path.relative_to(SITE_ROOT)), id_value, count))
     return duplicates
 
 
@@ -172,15 +167,15 @@ def check_internal_fragments(html_files: list[Path]) -> list[tuple[str, str, str
             ids = ids_by_path[target]
             if fragment not in ids:
                 missing.append((
-                    str(html_path.relative_to(ROOT)),
+                    str(html_path.relative_to(SITE_ROOT)),
                     href,
-                    str(target.relative_to(ROOT)),
+                    str(target.relative_to(SITE_ROOT)),
                 ))
     return missing
 
 
 def check_sitemap() -> tuple[int, list[str]]:
-    sitemap = ROOT / "sitemap.xml"
+    sitemap = SITE_ROOT / "sitemap.xml"
     if not sitemap.exists():
         return 0, ["sitemap.xml is missing"]
     errors: list[str] = []

@@ -512,18 +512,15 @@ Static reproduction and operational integrations are now separated:
 | Live sitemap audit | 0 unexpected gaps | Live sitemap currently has 7 sitemap files / 182 URLs. Only expected implementation gap is `/2024/05/`; expected static sitemap exclusions are `/2024/05/`, `/add_purchase/`, and `/first_purchase/`. |
 | Generated sitemap | 220 URLs | `sitemap.xml` includes implemented canonical pages and excludes the six redirect aliases. |
 | Live redirect audit | 0 failures | `scripts/audit_live_redirects.py` confirms the six live redirect aliases end at the same target paths as the static redirect files. |
-| Apache `.htaccess` audit | 0 failures | Root, upload package, and zip archive all contain `.htaccess` with custom 404 and the six redirect aliases. |
-| Redirect fallback audit | 0 failures | Root and upload package HTML fallback pages for the six redirect aliases have matching meta refresh, canonical, and body links. |
+| Apache `.htaccess` audit | 0 failures | Public package contains `.htaccess` with custom 404 and the six redirect aliases. |
+| Redirect fallback audit | 0 failures | Public package HTML fallback pages for the six redirect aliases have matching meta refresh, canonical, and body links. |
 | Custom 404 page | Present | `404.html` added for static hosting and `/2024/05/` fallback policy. |
 | Static verification script | Passing | `python3 scripts/verify_static_site.py` exits 0 with no missing routes/assets or forbidden leftovers. |
 | HTTP smoke script | Passing | `python3 scripts/smoke_http_server.py` checks 231 local HTTP paths with 0 failures. |
-| Upload package | 1602 files | `_deploy/urogyne-static/` generated with 226 HTML pages; 1601 runtime files plus manifest. Package HTTP smoke checked 227 paths with 0 failures. |
+| Upload package | 1606 files | `public/` generated with 226 HTML pages; 1605 runtime files plus manifest. Package HTTP smoke checked 227 paths with 0 failures. |
 | Package screenshots | 14 files | `scripts/capture_package_screenshots.py` captured `/`, `/item/`, `/femicushion/`, `/option/`, `/contact/`, `/lp_femicushion/`, and `/lp_xhold/` from the upload package at 1280px and 375px with 0 failures. |
 | Package screenshot review | 0 invalid/missing | `scripts/generate_package_screenshot_review.py` generated `screenshots/package-preupload-review.html` for visual QA. |
 | Upload package audit | Passing | Required root files present, forbidden working files absent, and `deployment-manifest.json` matches package counts. |
-| Upload archive | 284.5 MB | `_deploy/urogyne-static.zip` generated with 1967 archive entries, 226 HTML pages, and 0 missing required root files. |
-| Upload archive audit | Passing | ZIP has 1602 file entries, 226 HTML pages, required root files present, forbidden working files absent, and manifest counts consistent. |
-| Checksums | 1603 entries | `_deploy/SHA256SUMS` covers package files plus zip archive; local `shasum -a 256 -c` verification passes. |
 | Package HTTP smoke | Passing locally | `scripts/smoke_upload_package.py` checked 227 package paths with 0 failures. Redirects are intentionally not checked because local Python serving does not apply `.htaccess`. |
 | Deployed-site verifier | Passing locally | `scripts/verify_deployed_site.py --base-url http://127.0.0.1:4175 --skip-redirects` checked 227 package paths with 0 failures. |
 | Release check | Passing | `python3 scripts/release_check.py` completes with `release_check: OK`. |
@@ -564,7 +561,7 @@ Detailed inventories and deployment notes:
 - `production-readiness.md`: production decision matrix and execution sequence for final cutover.
 - `server-config.md`: Apache/Nginx/Netlify-style static hosting notes.
 - Generated deployment files: `sitemap.xml`, `robots.txt`, `_redirects`, `.htaccess`, and `nginx-redirects.conf`.
-- Reusable scripts: `scripts/verify_static_site.py`, `scripts/staticize_external_widgets.py`, `scripts/audit_static_widget_policy.py`, `scripts/audit_form_policy.py`, `scripts/audit_production_domain.py`, `scripts/audit_same_domain_references.py`, `scripts/generate_deployment_files.py`, `scripts/smoke_http_server.py`, `scripts/audit_internal_http_targets.py`, `scripts/audit_live_sitemap.py`, `scripts/audit_live_redirects.py`, `scripts/package_static_site.py`, `scripts/audit_upload_package.py`, `scripts/smoke_upload_package.py`, `scripts/capture_package_screenshots.py`, `scripts/generate_package_screenshot_review.py`, `scripts/archive_deploy_package.py`, `scripts/audit_upload_archive.py`, `scripts/audit_apache_htaccess.py`, `scripts/audit_redirect_fallbacks.py`, `scripts/generate_checksums.py`, `scripts/verify_deployed_site.py`, `scripts/audit_external_references.py`, `scripts/release_check.py`, and `scripts/README.md`.
+- Reusable scripts: `scripts/verify_static_site.py`, `scripts/staticize_external_widgets.py`, `scripts/audit_static_widget_policy.py`, `scripts/audit_form_policy.py`, `scripts/audit_production_domain.py`, `scripts/audit_same_domain_references.py`, `scripts/generate_deployment_files.py`, `scripts/smoke_http_server.py`, `scripts/audit_internal_http_targets.py`, `scripts/audit_live_sitemap.py`, `scripts/audit_live_redirects.py`, `scripts/package_static_site.py`, `scripts/audit_upload_package.py`, `scripts/smoke_upload_package.py`, `scripts/capture_package_screenshots.py`, `scripts/generate_package_screenshot_review.py`, `scripts/audit_apache_htaccess.py`, `scripts/audit_redirect_fallbacks.py`, `scripts/verify_deployed_site.py`, `scripts/audit_external_references.py`, `scripts/release_check.py`, and `scripts/README.md`.
 - The empty-action form is `products/docment/index.html`; live source check on 2026-04-24 confirmed the current site also has `method="post"` and `action=""`.
 
 Top remaining external hosts after tracking cleanup:

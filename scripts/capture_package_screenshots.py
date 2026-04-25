@@ -15,7 +15,7 @@ from urllib.parse import quote
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "_deploy" / "urogyne-static"
+PACKAGE = ROOT / "public"
 SCREENSHOTS = ROOT / "screenshots"
 
 PAGES = [

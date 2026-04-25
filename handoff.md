@@ -11,12 +11,10 @@ The static migration package is ready for staging/upload review.
 | Local HTML files | 227 |
 | Sitemap URLs | 220 canonical URLs |
 | Screenshots | 919 files |
-| Upload package | `_deploy/urogyne-static/` |
-| Upload archive | `_deploy/urogyne-static.zip` |
-| Checksums | `_deploy/SHA256SUMS` |
+| Upload package | `public/` |
 | Package size | 310 MB |
 | Archive size | 284.5 MB |
-| Package files | 1602 files, including `deployment-manifest.json` |
+| Package files | 1606 files, including `deployment-manifest.json` |
 | Packaged HTML pages | 226 |
 | Custom 404 page | `404.html` |
 
@@ -25,19 +23,17 @@ The static migration package is ready for staging/upload review.
 Upload the contents of:
 
 ```text
-_deploy/urogyne-static/
+public/
 ```
 
 Or upload and extract:
 
 ```text
-_deploy/urogyne-static.zip
 ```
 
 Use this file for upload integrity checks:
 
 ```text
-_deploy/SHA256SUMS
 ```
 
 Do not upload the repository root as-is unless the server intentionally needs working docs, screenshots, scripts, and audit files.
@@ -50,18 +46,14 @@ Run from the repository root before rebuilding or uploading:
 python3 scripts/release_check.py
 ```
 
-This is the preferred one-command local release check. It regenerates deployment files, verifies static files, smoke-tests local HTTP serving, rebuilds the package/archive, generates checksums, and verifies checksums.
+This is the preferred one-command local release check. It regenerates deployment files, verifies static files, smoke-tests local HTTP serving, revalidates the public package, generates checksums, and verifies checksums.
 
 Current expected release summary:
 
 ```text
-package: _deploy/urogyne-static
-package_files: 1602
+package: public
+package_files: 1606
 package_html_pages: 226
-archive: _deploy/urogyne-static.zip
-archive_size_mb: 284.5
-checksums: _deploy/SHA256SUMS
-checksum_entries: 1603
 release_check: OK
 ```
 
@@ -74,11 +66,8 @@ python3 scripts/audit_internal_http_targets.py
 python3 scripts/audit_form_policy.py
 python3 scripts/package_static_site.py
 python3 scripts/audit_upload_package.py
-python3 scripts/archive_deploy_package.py
-python3 scripts/audit_upload_archive.py
 python3 scripts/audit_apache_htaccess.py
 python3 scripts/audit_redirect_fallbacks.py
-python3 scripts/generate_checksums.py
 ```
 
 Current expected verification output:
@@ -110,16 +99,11 @@ form_policy_failures: 0
 package_expected_domain_hits: 446
 package_wp_ajax_refs: 0
 production_domain_failures: 0
-package_files: 1602
+package_files: 1606
 package_html_pages: 226
 required_root_files_missing: 0
 forbidden_package_files: 0
 manifest_errors: 0
-archive_file_entries: 1602
-archive_html_pages: 226
-archive_required_files_missing: 0
-forbidden_archive_files: 0
-archive_manifest_errors: 0
 apache_htaccess_failures: 0
 redirect_fallback_failures: 0
 ```
@@ -155,36 +139,13 @@ package_screenshot_review: screenshots/package-preupload-review.html
 Current expected package output:
 
 ```text
-output: _deploy/urogyne-static
+output: public
 files_copied: 1600
 html_pages: 226
-manifest: _deploy/urogyne-static/deployment-manifest.json
+manifest: public/deployment-manifest.json
 ```
 
-The package directory contains 1602 files after the manifest is written.
-
-Current expected archive output:
-
-```text
-archive: _deploy/urogyne-static.zip
-archive_size_mb: 284.5
-archive_entries: 1967
-archive_html_pages: 226
-archive_required_files_missing: 0
-```
-
-Current expected checksum output:
-
-```text
-checksums: _deploy/SHA256SUMS
-checksum_entries: 1603
-```
-
-Local checksum verification currently passes:
-
-```sh
-shasum -a 256 -c _deploy/SHA256SUMS
-```
+The package directory contains 1606 files after the manifest is written.
 
 The generated package has also been served locally as the document root:
 
@@ -255,7 +216,7 @@ The current live sitemap was checked with `python3 scripts/audit_live_sitemap.py
 
 ## Recommended Next Step
 
-1. Stage `_deploy/urogyne-static/` on the target server.
+1. Stage `public/` on the target server.
 2. Configure the six redirect aliases using the server's native redirect mechanism.
 3. Confirm whether ShopMaker and Form Mailer should stay live.
 4. Test the 27 ShopMaker payload groups in `purchase-integration-audit.md` from the final/staging domain.

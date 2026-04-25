@@ -2,14 +2,14 @@
 
 Date: 2026-04-25
 
-Use this after uploading `_deploy/urogyne-static/` or extracting `_deploy/urogyne-static.zip` to a staging or production-like server.
+Use this after publishing `public/` to a staging or production-like server.
 
 ## 1. Confirm Upload Target
 
 Upload the contents of:
 
 ```text
-_deploy/urogyne-static/
+public/
 ```
 
 The server document root should contain files such as:

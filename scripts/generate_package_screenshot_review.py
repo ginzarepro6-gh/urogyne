@@ -142,7 +142,7 @@ def build_html(rows: list[dict[str, object]]) -> str:
 <body>
   <header>
     <h1>urogyne.jp package pre-upload screenshot review</h1>
-    <p>Generated from <code>_deploy/urogyne-static/</code> screenshots. These files are for visual QA and are not included in the upload package.</p>
+    <p>Generated from <code>public/</code> screenshots. These files are for visual QA and are not included in the upload package.</p>
   </header>
   <main>
     {''.join(cards)}

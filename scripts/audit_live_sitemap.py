@@ -9,9 +9,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = ROOT / "public"
 BASE_SITEMAP = "https://urogyne.jp/sitemap.xml"
-IGNORED_DIRS = {"screenshots", ".playwright-mcp", "_deploy",
-    "RELOCATION", "dist", "drafts"}
 EXPECTED_LIVE_MISSING_IMPLEMENTATION = {"/2024/05/"}
 EXPECTED_LIVE_MISSING_LOCAL_SITEMAP = {"/2024/05/", "/add_purchase/", "/first_purchase/"}
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -49,16 +48,14 @@ def fetch_live_paths(sitemap_url: str) -> tuple[set[str], set[str]]:
 
 def implemented_paths() -> set[str]:
     paths: set[str] = set()
-    for html_path in ROOT.rglob("index.html"):
-        if any(part in IGNORED_DIRS for part in html_path.parts):
-            continue
-        rel = html_path.parent.relative_to(ROOT).as_posix()
+    for html_path in SITE_ROOT.rglob("index.html"):
+        rel = html_path.parent.relative_to(SITE_ROOT).as_posix()
         paths.add("/" if rel == "." else f"/{rel.strip('/')}/")
     return paths
 
 
 def local_sitemap_paths() -> set[str]:
-    root = ET.parse(ROOT / "sitemap.xml").getroot()
+    root = ET.parse(SITE_ROOT / "sitemap.xml").getroot()
     return {
         urlparse(loc.text.strip()).path or "/"
         for loc in root.findall(NS + "url/" + NS + "loc")

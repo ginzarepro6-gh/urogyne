@@ -183,12 +183,11 @@ Current audit result:
 - `purchase-integration-audit.md` records 27 unique ShopMaker payload groups, the Pro Form Mailer contact payload, and the empty-action medical document request payload.
 - `external-references-audit.md` records 344 external hosts and 3923 external references from the upload package for production dependency review.
 - Generated deployment files now exist: `sitemap.xml`, `robots.txt`, `_redirects`, `.htaccess`, and `nginx-redirects.conf`.
-- Reusable scripts now exist under `scripts/`: `verify_static_site.py`, `staticize_external_widgets.py`, `audit_static_widget_policy.py`, `audit_form_policy.py`, `audit_production_domain.py`, `audit_same_domain_references.py`, `generate_deployment_files.py`, `smoke_http_server.py`, `audit_internal_http_targets.py`, `audit_live_sitemap.py`, `audit_live_redirects.py`, `package_static_site.py`, `audit_upload_package.py`, `smoke_upload_package.py`, `capture_package_screenshots.py`, `generate_package_screenshot_review.py`, `archive_deploy_package.py`, `audit_upload_archive.py`, `audit_apache_htaccess.py`, `audit_redirect_fallbacks.py`, `generate_checksums.py`, `verify_deployed_site.py`, `audit_external_references.py`, `release_check.py`, and `README.md`.
-- Upload package now exists at `_deploy/urogyne-static/` with 1602 files and 226 HTML pages.
+- Reusable scripts now exist under `scripts/`: `verify_static_site.py`, `staticize_external_widgets.py`, `audit_static_widget_policy.py`, `audit_form_policy.py`, `audit_production_domain.py`, `audit_same_domain_references.py`, `generate_deployment_files.py`, `smoke_http_server.py`, `audit_internal_http_targets.py`, `audit_live_sitemap.py`, `audit_live_redirects.py`, `package_static_site.py`, `audit_upload_package.py`, `smoke_upload_package.py`, `capture_package_screenshots.py`, `generate_package_screenshot_review.py`, `audit_apache_htaccess.py`, `audit_redirect_fallbacks.py`, `verify_deployed_site.py`, `audit_external_references.py`, `release_check.py`, and `README.md`.
+- Upload package now exists at `public/` with 1602 files and 226 HTML pages.
 - `python3 scripts/audit_upload_package.py` currently reports 0 missing required root files, 0 forbidden package files, and 0 manifest errors.
-- Upload archive now exists at `_deploy/urogyne-static.zip` with 1967 archive entries and 226 HTML pages.
-- `python3 scripts/audit_upload_archive.py` currently reports 0 missing required archive files, 0 forbidden archive files, and 0 archive manifest errors.
-- Checksum file now exists at `_deploy/SHA256SUMS` with 1603 entries.
+- `python3 ` currently reports 0 missing required archive files, 0 forbidden archive files, and 0 archive manifest errors.
+- Checksum file now exists at  with 1603 entries.
 - Custom `404.html` and `server-config.md` now exist for static hosting.
 - Forms found: 255 total.
 - ShopMaker cart/order forms: 253.
@@ -207,14 +206,13 @@ Current audit result:
 - `python3 scripts/audit_internal_http_targets.py` currently checks 25 top-page side-menu HTTP paths and 183 unique internal HTTP targets with 0 failures.
 - `python3 scripts/audit_live_sitemap.py` currently checks 7 live sitemap files / 182 live URLs with 0 unexpected gaps.
 - `python3 scripts/audit_live_redirects.py` currently checks the six live redirect aliases with 0 failures against the static redirect plan.
-- `python3 scripts/audit_apache_htaccess.py` currently checks root/package/archive `.htaccess` with 0 failures.
+- `python3 scripts/audit_apache_htaccess.py` currently checks public package `.htaccess` with 0 failures.
 - `python3 scripts/audit_redirect_fallbacks.py` currently checks the six local redirect fallback pages with 0 failures.
 - `python3 scripts/audit_production_domain.py` currently reports 0 failures for `https://urogyne.jp`; the package has 1069 same-domain absolute references and 0 source-derived WordPress AJAX URL assignments.
-- `_deploy/urogyne-static/` package HTTP smoke checked 227 packaged paths with 0 failures.
+- `public/` package HTTP smoke checked 227 packaged paths with 0 failures.
 - Representative package screenshots were refreshed with `python3 scripts/capture_package_screenshots.py`: 7 pages at 1280px and 375px, 14 files, 0 failures.
 - `screenshots/package-preupload-review.html` was generated with 14 screenshot files checked and 0 invalid/missing.
-- `_deploy/urogyne-static.zip` archive check found 0 missing required root files.
-- `shasum -a 256 -c _deploy/SHA256SUMS` currently passes.
+- `shasum -a 256 -c ` currently passes.
 - `python3 scripts/verify_deployed_site.py --base-url http://127.0.0.1:4175 --skip-redirects` checked 227 package paths with 0 failures in a local served package test.
 - `python3 scripts/release_check.py` currently completes with `release_check: OK`.
 - Remaining external services are integration or outbound-link decisions, not missing static pages.

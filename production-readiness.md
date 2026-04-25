@@ -18,10 +18,8 @@ The static package itself is ready for staging review. Operational services stil
 
 | Item | Status |
 | --- | --- |
-| Upload directory | `_deploy/urogyne-static/` |
-| Upload zip | `_deploy/urogyne-static.zip` |
-| Checksums | `_deploy/SHA256SUMS` |
-| Package files | 1602 |
+| Upload directory | `public/` |
+| Package files | 1606 |
 | Packaged HTML pages | 226 |
 | Archive size | 284.8 MB |
 | Release check | Passing |
@@ -58,10 +56,10 @@ release_check: OK
 ## Deployment Sequence
 
 1. Run `python3 scripts/release_check.py` locally.
-2. Upload `_deploy/urogyne-static/` contents, or upload/extract `_deploy/urogyne-static.zip`.
+2. Upload `public/` contents, .
 3. Confirm the public document root points to the extracted static site, not the repository root.
 4. Confirm Apache allows `.htaccess`; keep the generated `.htaccess` at the document root.
-5. Run `python3 scripts/audit_apache_htaccess.py` locally before upload if the package/archive were regenerated manually.
+5. Run `python3 scripts/audit_apache_htaccess.py` locally before upload if the package were regenerated manually.
 6. Run `python3 scripts/audit_form_policy.py` and confirm only the expected form targets exist.
 7. Run `python3 scripts/audit_production_domain.py` and confirm the expected production base URL is still correct.
 8. Run `python3 scripts/verify_deployed_site.py --base-url <staging-or-production-url>`.

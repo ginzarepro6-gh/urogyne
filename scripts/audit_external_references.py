@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_DIR = ROOT / "_deploy" / "urogyne-static"
+PACKAGE_DIR = ROOT / "public"
 SOURCE_DIR = PACKAGE_DIR if PACKAGE_DIR.exists() else ROOT
 OUTPUT = ROOT / "external-references-audit.md"
 ATTRS = [
@@ -63,7 +63,7 @@ def main() -> int:
 
     lines: list[str] = []
     lines.append("# External References Audit\n\n")
-    lines.append("Generated from `_deploy/urogyne-static/` when present; otherwise from the repository root.\n\n")
+    lines.append("Generated from `public/` when present; otherwise from the repository root.\n\n")
     lines.append(f"- HTML files scanned: {len(iter_html_files())}\n")
     lines.append(f"- External hosts: {len(counts)}\n")
     lines.append(f"- External references: {sum(counts.values())}\n\n")

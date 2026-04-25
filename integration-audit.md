@@ -29,16 +29,13 @@ This audit separates the faithful static reproduction from operational services 
 | Live sitemap audit | 0 unexpected gaps | Live sitemap currently has 7 sitemap files / 182 URLs. Only expected implementation gap is `/2024/05/`; expected static sitemap exclusions are `/2024/05/`, `/add_purchase/`, and `/first_purchase/`. |
 | Generated sitemap | 220 URLs | `sitemap.xml` includes implemented canonical pages and excludes the six redirect aliases. |
 | Live redirect audit | 0 failures | `scripts/audit_live_redirects.py` confirms the six live redirect aliases end at the same target paths as the static redirect files. |
-| Apache `.htaccess` audit | 0 failures | Root, upload package, and zip archive all contain `.htaccess` with custom 404 and the six redirect aliases. |
-| Redirect fallback audit | 0 failures | Root and upload package HTML fallback pages for the six redirect aliases have matching meta refresh, canonical, and body links. |
+| Apache `.htaccess` audit | 0 failures | Public package contains `.htaccess` with custom 404 and the six redirect aliases. |
+| Redirect fallback audit | 0 failures | Public package HTML fallback pages for the six redirect aliases have matching meta refresh, canonical, and body links. |
 | Custom 404 page | Present | `404.html` added for static hosting and `/2024/05/` fallback policy. |
 | Static verification script | Passing | `python3 scripts/verify_static_site.py` exits 0 with no missing routes/assets or forbidden leftovers. |
 | HTTP smoke script | Passing | `python3 scripts/smoke_http_server.py` checks 231 local HTTP paths with 0 failures. |
-| Upload package | 1602 files | `_deploy/urogyne-static/` generated with 226 HTML pages; 1601 runtime files plus manifest. Package HTTP smoke checked 227 paths with 0 failures. |
+| Upload package | 1602 files | `public/` generated with 226 HTML pages; 1601 runtime files plus manifest. Package HTTP smoke checked 227 paths with 0 failures. |
 | Upload package audit | Passing | Required root files present, forbidden working files absent, and `deployment-manifest.json` matches package counts. |
-| Upload archive | 284.5 MB | `_deploy/urogyne-static.zip` generated with 1967 archive entries, 226 HTML pages, and 0 missing required root files. |
-| Upload archive audit | Passing | ZIP has 1602 file entries, 226 HTML pages, required root files present, forbidden working files absent, and manifest counts consistent. |
-| Checksums | 1603 entries | `_deploy/SHA256SUMS` covers package files plus zip archive; local `shasum -a 256 -c` verification passes. |
 | Package HTTP smoke | Passing locally | `scripts/smoke_upload_package.py` checked 227 package paths with 0 failures. Redirects are intentionally not checked because local Python serving does not apply `.htaccess`. |
 | Deployed-site verifier | Passing locally | `scripts/verify_deployed_site.py --base-url http://127.0.0.1:4175 --skip-redirects` checked 227 package paths with 0 failures. |
 | Release check | Passing | `python3 scripts/release_check.py` completes with `release_check: OK`. |
@@ -74,16 +71,15 @@ Reusable scripts:
 - `scripts/audit_internal_http_targets.py`: serves the site locally and checks top-page side navigation plus unique internal page/form targets.
 - `scripts/audit_live_sitemap.py`: checks current live sitemap coverage against local implementation and generated sitemap.
 - `scripts/audit_live_redirects.py`: checks the current live redirect aliases against the static redirect plan.
-- `scripts/package_static_site.py`: creates `_deploy/urogyne-static/` for upload.
-- `scripts/audit_upload_package.py`: checks `_deploy/urogyne-static/` for upload readiness and manifest consistency.
-- `scripts/smoke_upload_package.py`: serves `_deploy/urogyne-static/` as document root and checks sitemap URLs plus key root/PDF files over HTTP.
-- `scripts/capture_package_screenshots.py`: serves `_deploy/urogyne-static/` as document root and captures representative pre-upload screenshots.
+- `scripts/package_static_site.py`: creates `public/` for upload.
+- `scripts/audit_upload_package.py`: checks `public/` for upload readiness and manifest consistency.
+- `scripts/smoke_upload_package.py`: serves `public/` as document root and checks sitemap URLs plus key root/PDF files over HTTP.
+- `scripts/capture_package_screenshots.py`: serves `public/` as document root and captures representative pre-upload screenshots.
 - `scripts/generate_package_screenshot_review.py`: validates representative package screenshots and generates `screenshots/package-preupload-review.html`.
-- `scripts/archive_deploy_package.py`: creates `_deploy/urogyne-static.zip` and checks required archive entries.
-- `scripts/audit_upload_archive.py`: checks `_deploy/urogyne-static.zip` for upload readiness and manifest consistency.
-- `scripts/audit_apache_htaccess.py`: verifies the selected Apache `.htaccess` config in root, package, and archive.
+- ``: checks  for upload readiness and manifest consistency.
+- `scripts/audit_apache_htaccess.py`: verifies the selected Apache `.htaccess` config in public package.
 - `scripts/audit_redirect_fallbacks.py`: verifies local HTML fallback redirects match the server redirect targets.
-- `scripts/generate_checksums.py`: creates `_deploy/SHA256SUMS` for package/archive integrity checks.
+- ``: creates  for package/archive integrity checks.
 - `scripts/verify_deployed_site.py`: checks an uploaded staging/production URL with sitemap paths, key files, and redirect aliases.
 - `scripts/audit_external_references.py`: regenerates `external-references-audit.md` from the upload package for external dependency review.
 - `scripts/release_check.py`: runs the full local release sequence in one command.

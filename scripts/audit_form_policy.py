@@ -8,8 +8,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORED_DIRS = {"screenshots", ".git", ".playwright-mcp", "_deploy",
-    "RELOCATION", "dist", "drafts"}
+SITE_ROOT = ROOT / "public"
 
 SHOPMAKER_ACTION = "https://www.shopmaker.jp/pro/nc031342/cart/add"
 FORM_MAILER_ACTION = "https://pro.form-mailer.jp/fm/service/Forms/complete"
@@ -23,11 +22,7 @@ EXPECTED_COUNTS = {
 
 
 def iter_html_files() -> list[Path]:
-    return sorted(
-        path
-        for path in ROOT.rglob("*.html")
-        if not any(part in IGNORED_DIRS for part in path.parts)
-    )
+    return sorted(SITE_ROOT.rglob("*.html"))
 
 
 def main() -> int:
@@ -41,7 +36,7 @@ def main() -> int:
             method = (form.get("method") or "get").strip().lower()
             key = (action, method)
             counts[key] += 1
-            pages[key].add(html_path.relative_to(ROOT).as_posix())
+            pages[key].add(html_path.relative_to(SITE_ROOT).as_posix())
 
     failures: list[str] = []
     for key, expected in EXPECTED_COUNTS.items():
