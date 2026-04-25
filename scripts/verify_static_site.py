@@ -31,6 +31,9 @@ FORBIDDEN_PATTERNS = [
     "s.yimg.jp",
     "a8.net",
     "typesquare",
+    "toaoptics.com/mmj",
+    "%2fmmj%2f",
+    "/mmj/",
     "<!<",
 ]
 ASSET_ATTRS = [
