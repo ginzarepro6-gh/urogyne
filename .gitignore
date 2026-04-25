@@ -3,3 +3,5 @@ screenshots/
 __pycache__/
 *.py[cod]
 .DS_Store
+.playwright-mcp
+audit-screenshots
