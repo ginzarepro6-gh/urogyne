@@ -4437,6 +4437,23 @@ a {
     height: 15px;
   }
 }
+
+@media screen and (max-width: 340px) {
+  .sideNavi__logo {
+    min-width: 0;
+    padding: 15px 8px;
+  }
+  .sideNavi__logo--sp {
+    max-width: 180px;
+  }
+  .sideNavi__spheader__tel,
+  .sideNavi__spheader__cart {
+    padding-right: 12px;
+  }
+  .hamburger {
+    padding: 25px 14px;
+  }
+}
 .sideNavi__contact__tel--btn {
   font-size: 1.8rem;
 }
