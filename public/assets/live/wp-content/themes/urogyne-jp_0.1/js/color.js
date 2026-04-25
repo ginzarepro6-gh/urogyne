@@ -1,4 +1,5 @@
-jQuery(function($) {
+(function($) {
+$(function() {
   // すべての .js-items 要素に対して処理を実行
   /*$('.js-item').each(function() {	WUF-R22-2-bl-m
     var typeTrigger = $(this).find('.js-type-trigger');
@@ -22,7 +23,7 @@ jQuery(function($) {
         const productId = $(this).find('input[name="number1"]').val();
         const selectedNumber1 = $(this).find('select[name="number1"]');
         
-        const rules = {
+        const productRules = {
             "WUF-R22": [
                 "-1-c-*",
                 "-2-c",
@@ -40,13 +41,13 @@ jQuery(function($) {
             ]
         };
 
-        if (rules[productId]) {
+        if (productRules[productId]) {
             // ページ読み込み時に現在の値を取得して初期化処理
-            applyRules(selectedNumber1, rules[productId]);
+            applyRules(selectedNumber1, productRules[productId]);
             
             // selectが変更されたときの処理
             $(this).on('change', 'select[name="number1"]', function() {
-                applyRules(selectedNumber1, rules[productId]);
+                applyRules(selectedNumber1, productRules[productId]);
             });
         }
     });
@@ -72,6 +73,7 @@ jQuery(function($) {
         }
     }
 });
+})(jQuery);
 
 function isSimilar(str1, str2) {
     const arr1 = str1.split('-');

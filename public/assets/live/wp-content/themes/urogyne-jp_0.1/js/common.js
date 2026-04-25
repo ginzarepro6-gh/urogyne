@@ -1,4 +1,5 @@
-jQuery(function ($) {
+(function ($) {
+$(function () {
   $(".hamburger").click(function () {
     var hamburger_active = $(this).attr("data-active") == "true" ? $(".hamburger,.sideNavi__menu").attr("data-active", "false") : $(".hamburger,.sideNavi__menu").attr("data-active", "true");
   });
@@ -87,3 +88,4 @@ jQuery(function ($) {
   });
 
 });
+})(jQuery);

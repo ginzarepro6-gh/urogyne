@@ -1,6 +1,6 @@
 # External References Audit
 
-Generated from `public/`.
+Generated from `public/` when present; otherwise from the repository root.
 
 - HTML files scanned: 227
 - External hosts: 343
