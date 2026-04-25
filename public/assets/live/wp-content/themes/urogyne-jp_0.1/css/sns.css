@@ -145,5 +145,5 @@ div.timeline-Widget {
 }
 
 #sb_instagram #sbi_images .sbi_item.sbi_transition {
-  opacity: 1;
+  opacity: 1 !important;
 }
