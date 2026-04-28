@@ -5,15 +5,10 @@ import re
 import sys
 from html import escape
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_ROOT = ROOT / "public"
 
-YOUTUBE_IFRAME_RE = re.compile(
-    r"<iframe\b(?P<attrs>[^>]*?\bsrc=(?P<quote>['\"])(?P<src>https?://(?:www\.)?youtube\.com/embed/[^'\"]+)(?P=quote)[^>]*)>\s*</iframe>",
-    re.IGNORECASE | re.DOTALL,
-)
 TWITTER_SCRIPT_RE = re.compile(
     r"<script\b[^>]*\bsrc=(['\"])(?:https?:)?//platform\.twitter\.com/widgets\.js\1[^>]*>\s*</script>",
     re.IGNORECASE,
@@ -83,37 +78,6 @@ def iter_html_files() -> list[Path]:
     return sorted(SITE_ROOT.rglob("*.html"))
 
 
-def youtube_watch_url(embed_src: str) -> str:
-    parsed = urlparse(embed_src)
-    video_id = parsed.path.rstrip("/").split("/")[-1]
-    query = parse_qs(parsed.query)
-    playlist = query.get("playlist", [""])[0]
-    if not video_id and playlist:
-        video_id = playlist
-    return f"https://www.youtube.com/watch?v={video_id}" if video_id else embed_src
-
-
-def iframe_title(attrs: str) -> str:
-    match = re.search(r"\btitle=(['\"])(?P<title>.*?)\1", attrs, flags=re.IGNORECASE | re.DOTALL)
-    return match.group("title").strip() if match else "YouTube video"
-
-
-def static_youtube_link(match: re.Match[str]) -> str:
-    src = match.group("src")
-    title = iframe_title(match.group("attrs"))
-    url = youtube_watch_url(src)
-    label = escape(title if title and title != "YouTube video player" else "YouTubeで動画を見る", quote=True)
-    href = escape(url, quote=True)
-    return (
-        f'<a class="static-youtube-link" href="{href}" target="_blank" rel="noopener nofollow" '
-        'style="display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;'
-        'box-sizing:border-box;padding:1.5em;text-align:center;background:linear-gradient(135deg,#fff7f7 0%,#ffe1e4 100%);'
-        'color:#e86f78;border:1px solid #ffb8bf;border-radius:12px;box-shadow:0 10px 24px rgba(232,111,120,.16);'
-        'text-decoration:none;font-weight:700;line-height:1.6;">'
-        f'<span>{label}<br><small style="font-weight:400;">外部サイトで動画を開く</small></span></a>'
-    )
-
-
 def static_instagram_card(match: re.Match[str]) -> str:
     attrs = match.group("attrs")
     alt_match = re.search(r"\balt=(?P<quote>['\"])(?P<alt>.*?)(?P=quote)", attrs, flags=re.IGNORECASE | re.DOTALL)
@@ -130,7 +94,6 @@ def static_instagram_card(match: re.Match[str]) -> str:
 
 def transform_html(text: str) -> tuple[str, dict[str, int]]:
     counts = {
-        "youtube_iframes": 0,
         "twitter_scripts": 0,
         "twitter_defer_lines": 0,
         "speculation_rules": 0,
@@ -147,7 +110,6 @@ def transform_html(text: str) -> tuple[str, dict[str, int]]:
         "wpappninja_framework7_styles": 0,
     }
 
-    text, counts["youtube_iframes"] = YOUTUBE_IFRAME_RE.subn(static_youtube_link, text)
     text, counts["twitter_scripts"] = TWITTER_SCRIPT_RE.subn("", text)
     text, counts["twitter_defer_lines"] = TWITTER_DEFER_LINE_RE.subn("", text)
     text, counts["speculation_rules"] = SPECULATION_RULES_RE.subn("", text)
@@ -168,7 +130,6 @@ def transform_html(text: str) -> tuple[str, dict[str, int]]:
 def main() -> int:
     totals = {
         "files_changed": 0,
-        "youtube_iframes": 0,
         "twitter_scripts": 0,
         "twitter_defer_lines": 0,
         "speculation_rules": 0,

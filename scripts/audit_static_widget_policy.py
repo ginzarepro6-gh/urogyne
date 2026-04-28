@@ -8,7 +8,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_ROOT = ROOT / "public"
 
 FORBIDDEN_WIDGET_PATTERNS = {
-    "youtube iframe embed": "youtube.com/embed",
     "twitter widget loader": "platform.twitter.com/widgets.js",
     "wordpress speculation rules": "speculationrules",
     "instagram feed script": "instagram-feed/js/sbi-scripts.min.js",

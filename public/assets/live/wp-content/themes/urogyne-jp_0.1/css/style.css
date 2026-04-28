@@ -4756,34 +4756,3 @@ a {
     padding: 1vw 2vw 2vw 1.5vw;
   }
 }
-
-/* Static migration fix: make YouTube replacement links look like video cards, not black error blocks. */
-.static-youtube-link {
-  background: linear-gradient(135deg, #fff7f7 0%, #ffe1e4 100%) !important;
-  color: #e86f78 !important;
-  border: 1px solid #ffb8bf !important;
-  border-radius: 12px !important;
-  box-shadow: 0 10px 24px rgba(232, 111, 120, 0.16) !important;
-  overflow: hidden;
-}
-
-.static-youtube-link span::before {
-  content: "\25b6";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 14px;
-  padding-left: 4px;
-  border-radius: 50%;
-  background: #ff8f96;
-  color: #ffffff;
-  font-size: 28px;
-  line-height: 1;
-  box-shadow: 0 8px 18px rgba(255, 143, 150, 0.32);
-}
-
-.static-youtube-link small {
-  color: #8c6268;
-}
