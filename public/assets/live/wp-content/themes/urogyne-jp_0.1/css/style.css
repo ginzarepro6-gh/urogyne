@@ -4695,13 +4695,15 @@ a {
 .upper_banner {
   font-size: 2.3vw;
   color: #ffffff;
-  padding: 2.5vw 1.5vw 5.5vw 1.5vw;
+  padding: 0.6vw 1.5vw;
   text-align: center;
   height: 100%;
+  background-color: #ff9e9e;
 }
 
 .upper_banner p {
-  padding-bottom: 1rem;
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 .contents--lower:before {
@@ -4726,33 +4728,33 @@ a {
 
 @media screen and (min-width: 641px) {
   .upper_banner p {
-    padding-bottom: 1.5rem;
+    padding-bottom: 0;
   }
 
   .upper_banner {
     font-size: 1.5vw;
-    padding: 1vw 1.5vw 3.5vw 1.5vw;
+    padding: 0.5vw 1.5vw;
   }
 }
 
 @media screen and (min-width: 940px) {
   .upper_banner {
-    padding: 1vw 1.5vw 2vw 1.5vw;
+    padding: 0.5vw 1.5vw;
   }
 }
 
 @media screen and (min-width: 1245px) {
   .upper_banner {
-    padding: 1vw 1.5vw 2vw 1.5vw;
+    padding: 0.5vw 1.5vw;
   }
 }
 
 @media screen and (min-width: 1080px) {
   .upper_banner p {
-    padding-bottom: 1rem;
+    padding-bottom: 0;
   }
 
 .upper_banner {
-    padding: 1vw 2vw 2vw 1.5vw;
+    padding: 0.5vw 2vw;
   }
 }
