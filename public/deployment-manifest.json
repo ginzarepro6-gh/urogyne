@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-04-28T02:07:33.999324+00:00",
+  "generated_at": "2026-04-28T04:28:30.352741+00:00",
   "output": "public",
-  "files": 1605,
-  "html_pages": 226,
+  "files": 1606,
+  "html_pages": 227,
   "notes": [
     "This package excludes working docs, screenshots, scripts, drafts, and Playwright traces.",
     "Run scripts/verify_static_site.py and scripts/smoke_http_server.py from the repository root before packaging.",
