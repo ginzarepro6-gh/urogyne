@@ -1778,10 +1778,16 @@ img {
 .movie__main {
   text-align: center;
   margin-top: 30px;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
 }
 @media screen and (min-width: 641px) {
   .movie__main {
     margin-top: 50px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 .movie__attention {

@@ -106,7 +106,7 @@ def static_youtube_link(match: re.Match[str]) -> str:
     href = escape(url, quote=True)
     return (
         f'<a class="static-youtube-link" href="{href}" target="_blank" rel="noopener nofollow" '
-        'style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;'
+        'style="display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;'
         'box-sizing:border-box;padding:1.5em;text-align:center;background:#1f1f1f;color:#fff;'
         'text-decoration:none;font-weight:700;line-height:1.6;">'
         f'<span>{label}<br><small style="font-weight:400;">外部サイトで動画を開く</small></span></a>'
